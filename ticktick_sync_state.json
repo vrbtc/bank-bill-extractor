@@ -1,25 +1,9 @@
 {
-  "last_sync": "2026-11-30 10:51:39",
+  "last_sync": "2026-11-30 14:56:53",
   "created_count": 0,
   "skipped_count": 0,
   "created_tasks": [],
   "last_seen_titles": {
-    "💳 兴业 38818.93 元": {
-      "bank_name": "兴业银行",
-      "abbr": "兴业",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 38818.93,
-      "due_date": "2026-11-30",
-      "details": [
-        {
-          "subject": "兴业银行信用卡2026年11月电子账单",
-          "amount": 38818.93,
-          "due_date": "2026-11-30",
-          "days_until": 0
-        }
-      ]
-    },
     "💳 平安 8602.73 元": {
       "bank_name": "平安银行",
       "abbr": "平安",
