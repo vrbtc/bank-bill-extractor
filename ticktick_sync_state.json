@@ -1,14 +1,8 @@
 {
-  "last_sync": "2026-12-02 05:13:48",
-  "created_count": 1,
+  "last_sync": "2026-12-02 06:16:58",
+  "created_count": 0,
   "skipped_count": 0,
-  "created_tasks": [
-    {
-      "bank": "工商银行",
-      "task_id": "6b0fa90ce4b00d7dacd53b57",
-      "title": "💳 工行 12687.29 元"
-    }
-  ],
+  "created_tasks": [],
   "last_seen_titles": {
     "💳 招行分期卡 2787.26 元": {
       "bank_name": "招商银行",
