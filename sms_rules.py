@@ -61,13 +61,28 @@ BANK_SMS_SENDERS = {
 
 # ===== 金额/日期/尾号通用正则 =====
 # 金额：¥1,234.56 / 1234.56 元 / 0.00（0 是合法值，兴业/长安教训）
-RE_AMOUNT = re.compile(r'([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*元?')
+# 2026-11-27 修复：裸金额兜底必须带"元"，防止卡尾号（如 1561）被当金额
+RE_AMOUNT = re.compile(r'([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s*元')
 RE_AMOUNT_PREFIX = re.compile(r'[¥￥]\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)')
 
 RE_LAST4 = re.compile(r'尾号(?:为)?(\d{4})|\*{2,}(\d{4})|[（(]([A-Za-z]*\d{4})[）)]')
 
 RE_DATE_FULL = re.compile(r'(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})日?')
 RE_DATE_MD = re.compile(r'(\d{1,2})月(\d{1,2})日')
+
+# 2026-11-26 修复：借记卡/活期账户收支余额类曾被误当信用卡可用额度
+# （民生借记卡"支出￥4.00，可用余额254.05"写进了 card_state 并推送日历）
+KW_DEBIT = re.compile(r'活期盈|活期余额|储蓄卡|借记卡|代发工资|工资代发')
+KW_CARD_STATUS = re.compile(r'已锁卡|解锁成功|已挂失|已冻结|冻结成功|交易失败')
+KW_BALANCE_TXN = re.compile(r'可用余额')
+
+# 2026-11-26 用户确认：民生"西安吖哩"账户是其对公储蓄卡（非个人卡）。
+# 对公/登记户名类短信必须最先识别，避免"扣款成功/可用余额"等词
+# 被误当信用卡还款/额度更新状态。
+KW_CORPORATE = re.compile(r'对公|企业账户|公司账户|结算账户|基本户|一般户')
+# 已登记的对公账户户名（cards.yaml 同步登记，用户口头确认后追加）
+CORPORATE_HOLDERS = ('西安吖哩',)
+
 
 # ===== 分类关键词（通用结构，非银行专属模板） =====
 # 2026-11-25 用户补充：OTP 关键词扩到"安全码/确认码/口令"及英文变体
@@ -77,7 +92,9 @@ KW_OTP = re.compile(
 KW_LIMIT = re.compile(r'可用额度|剩余可用|可用余额|额度已调整|额度调整')
 KW_BILL = re.compile(r'本期应还|本期账单应还|应还金额|最低还款|到期还款日|账单金额')
 KW_REPAYMENT = re.compile(
-    r'还款成功|还款到账|已还款|还款入账|扣款成功|已扣款|自动扣款|提前还款成功')
+    r'还款成功|还款到账|还款入账|扣款成功|已扣款|自动扣款|提前还款成功')
+# 2026-11-27 修复：去掉宽泛的"已还款"——分期营销短信的免责语
+# "已还款请忽略"曾触发还款/贷款分支，且尾号 1561 被裸金额正则当金额
 KW_LOAN = re.compile(r'房贷|车贷|住房贷款|汽车贷款|消费贷款|个人贷款|分期|贷款')
 # 2026-11-25 用户要求：逾期未还款是重点提醒类
 KW_OVERDUE = re.compile(r'逾期|宽限期已过|催收')
@@ -196,6 +213,13 @@ def parse_sms(body):
                                           or KW_REPAYMENT.search(body)):
         return ParsedSms(category=CATEGORY_IGNORED, bank=bank, confidence='low')
 
+    # 2.5 对公/登记户名账户 → 忽略并标注（2026-11-26 用户确认：
+    # 民生"西安吖哩"为对公储蓄卡；对公收支余额不入信用卡状态）
+    if KW_CORPORATE.search(body) or any(h in body for h in CORPORATE_HOLDERS):
+        return ParsedSms(category=CATEGORY_IGNORED, bank=bank, last4=last4,
+                         fields={'account_type': '对公储蓄卡'},
+                         confidence='medium')
+
     # 3. 房贷/车贷/贷款/分期扣款（无卡号，进独立 loan_state）
     if KW_LOAN.search(body) and KW_REPAYMENT.search(body):
         amount = _parse_amount(body)
@@ -223,6 +247,19 @@ def parse_sms(body):
                          review_reason='逾期类短信但无明确逾期金额（重点人工确认）',
                          confidence='low')
 
+    # 3.6 借记卡/活期收支余额类与卡片状态通知 → 忽略（2026-11-26）。
+    # 放在贷款/逾期之后：借记卡扣贷款短信先被贷款分支捕获，不受影响。
+    if KW_DEBIT.search(body):
+        return ParsedSms(category=CATEGORY_IGNORED, bank=bank, last4=last4,
+                         confidence='medium')
+    if KW_CARD_STATUS.search(body):
+        return ParsedSms(category=CATEGORY_IGNORED, bank=bank, last4=last4,
+                         confidence='medium')
+    # "可用余额"+收支动词 = 借记卡余额变动，非信用卡可用额度
+    if KW_BALANCE_TXN.search(body) and re.search(r'支出|收入|转入|转出|手续费', body):
+        return ParsedSms(category=CATEGORY_IGNORED, bank=bank, last4=last4,
+                         confidence='medium')
+
     # 4. 还款成功
     if KW_REPAYMENT.search(body):
         amount = _parse_amount(body)
@@ -246,7 +283,7 @@ def parse_sms(body):
     if KW_BILL.search(body):
         fields = {}
         ok = False
-        m = re.search(r'(?:本期应还|应还金额|本期账单应还|账单金额)[:：]?\s*'
+        m = re.search(r'(?:本期应还|应还金额|本期账单应还|账单金额|剩余还款金额|剩余应还)[:：]?\s*'
                       r'[¥￥]?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)', body)
         if m:
             fields['statement_balance'] = float(m.group(1).replace(',', ''))
@@ -370,11 +407,17 @@ def extract_otp_code(body):
 
 
 def is_otp_like(body):
-    """广谱验证码判定（命中任一规则即 True；营销类一律排除）。"""
+    """广谱验证码判定（命中任一规则即 True；营销类一律排除）。
+    2026-11-27：借记卡/活期收支类排除——"跨行代扣""支出"里的"扣"字
+    曾触发规则3导致余额数字被当验证码推送（误报）。"""
     core = _strip_forward_suffix(body)
     if not core:
         return False
     if KW_MARKETING.search(core):
+        return False
+    # 借记卡/活期收支与对公账户：不是验证码场景
+    if KW_DEBIT.search(core) or KW_CORPORATE.search(core) \
+            or any(h in core for h in CORPORATE_HOLDERS):
         return False
     # 规则1：纯数字（转发正文常带少量空白）
     if re.fullmatch(r'[\d\s]{4,}', core):

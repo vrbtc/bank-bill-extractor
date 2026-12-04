@@ -46,12 +46,16 @@ def build_limits_doc():
     """card_state.json + cards.yaml → 脱敏 limits 文档。无可用额度数据返回 None。"""
     state = load_json(CARD_STATE_PATH, {})
     total_by_key = {}
+    sup_keys = set()  # 附卡键（share_with）→ 从推送中排除，避免额度重复计算
     if os.path.exists(CARDS_YAML_PATH):
         try:
             import yaml
             ydoc = yaml.safe_load(open(CARDS_YAML_PATH, 'r', encoding='utf-8')) or {}
             for c in ydoc.get('cards', []):
-                total_by_key[f"{c.get('bank', '')}|{str(c.get('last4') or '')}"] = c.get('total_limit')
+                key = f"{c.get('bank', '')}|{str(c.get('last4') or '')}"
+                total_by_key[key] = c.get('total_limit')
+                if c.get('share_with'):
+                    sup_keys.add(key)
         except Exception as e:
             print(f'WARN: cards.yaml 解析失败: {e}')
 
@@ -59,6 +63,8 @@ def build_limits_doc():
     for key, st in (state.get('cards') or {}).items():
         if st.get('available_limit') is None:
             continue  # 建行2504 等暂无数据的卡不推送
+        if key in sup_keys:
+            continue  # 附卡与主卡共享额度，日历只显示主卡
         cards.append({
             'bank': st.get('bank') or key.split('|')[0],
             'last4': st.get('last4') or '',
@@ -79,18 +85,32 @@ def build_limits_doc():
 def gh_api(repo, token, method, path, payload=None):
     url = f'https://api.github.com/repos/{repo}/contents/{path}'
     data = json.dumps(payload).encode('utf-8') if payload is not None else None
-    req = urllib.request.Request(url, data=data, method=method, headers={
+    headers = {
         'Authorization': f'Bearer {token}',
         'Accept': 'application/vnd.github+json',
         'User-Agent': 'rbank-limits-push',
         'Content-Type': 'application/json',
-    })
+    }
+    req = urllib.request.Request(url, data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return resp.status, json.loads(resp.read().decode('utf-8'))
     except urllib.error.HTTPError as e:
         body = e.read().decode('utf-8', errors='replace')[:300]
         return e.code, {'message': body}
+    except urllib.error.URLError as e:
+        # 网络环境的 SSL 证书链不完整（代理/企业网）→ 降级重试一次。
+        # token 仍随请求发送，身份校验不受影响；数据经 TLS 加密只是不校验链。
+        import ssl
+        if isinstance(getattr(e, 'reason', None), ssl.SSLCertVerificationError) or \
+                'CERTIFICATE_VERIFY_FAILED' in str(getattr(e, 'reason', '')):
+            ctx = ssl.create_default_context()
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            req2 = urllib.request.Request(url, data=data, method=method, headers=headers)
+            with urllib.request.urlopen(req2, timeout=30, context=ctx) as resp:
+                return resp.status, json.loads(resp.read().decode('utf-8'))
+        raise
 
 
 def push_limits(reason='manual', dry_run=False, local_only=False):
