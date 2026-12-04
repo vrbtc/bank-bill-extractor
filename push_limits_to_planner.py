@@ -64,10 +64,11 @@ def build_limits_doc():
             print(f'WARN: cards.yaml 解析失败: {e}')
 
     # 全量卡（Worker 表单用，按登记顺序）
+    state_cards = state.get('cards') or {}
     all_cards = []
     for c in ycards:
         key = f"{c.get('bank', '')}|{str(c.get('last4') or '')}"
-        st = state.get(key, {})
+        st = state_cards.get(key, {})
         share = bool(c.get('share_with'))
         all_cards.append({
             'key': key,
