@@ -43,15 +43,19 @@ def load_json(path, default):
 
 
 def build_limits_doc():
-    """card_state.json + cards.yaml → 脱敏 limits 文档。无可用额度数据返回 None。"""
+    """card_state.json + cards.yaml → 脱敏 limits 文档。
+    以 cards.yaml 登记表为准输出全部卡（含暂无数据、附卡），结构稳定。
+    GitHub limits.json 仅含有数据的主卡（公开页精简）；Worker 文档含全部。"""
     state = load_json(CARD_STATE_PATH, {})
     total_by_key = {}
     sup_keys = set()  # 附卡键（share_with）→ 从推送中排除，避免额度重复计算
+    ycards = []
     if os.path.exists(CARDS_YAML_PATH):
         try:
             import yaml
             ydoc = yaml.safe_load(open(CARDS_YAML_PATH, 'r', encoding='utf-8')) or {}
-            for c in ydoc.get('cards', []):
+            ycards = ydoc.get('cards', [])
+            for c in ycards:
                 key = f"{c.get('bank', '')}|{str(c.get('last4') or '')}"
                 total_by_key[key] = c.get('total_limit')
                 if c.get('share_with'):
@@ -59,7 +63,24 @@ def build_limits_doc():
         except Exception as e:
             print(f'WARN: cards.yaml 解析失败: {e}')
 
-    cards = []
+    # 全量卡（Worker 表单用，按登记顺序）
+    all_cards = []
+    for c in ycards:
+        key = f"{c.get('bank', '')}|{str(c.get('last4') or '')}"
+        st = state.get(key, {})
+        share = bool(c.get('share_with'))
+        all_cards.append({
+            'key': key,
+            'bank': c.get('bank', ''),
+            'last4': str(c.get('last4') or ''),
+            'available_limit': st.get('available_limit'),
+            'total_limit': 0 if share else c.get('total_limit'),
+            'share_with': share,
+            'event_ts': st.get('event_ts'),
+            'source': ('shared' if share else st.get('source')) or None,
+        })
+
+    cards = []  # 公开 limits.json：只有数据的主卡
     for key, st in (state.get('cards') or {}).items():
         if st.get('available_limit') is None:
             continue  # 建行2504 等暂无数据的卡不推送
@@ -79,6 +100,7 @@ def build_limits_doc():
         'updated_at': state.get('updated_at'),
         'source': 'RBANK sms ingest auto push',
         'cards': cards,
+        'all_cards': all_cards,
     }
 
 
@@ -113,6 +135,32 @@ def gh_api(repo, token, method, path, payload=None):
         raise
 
 
+def push_worker(doc):
+    """推送到 Cloudflare Worker（KV 云端存储，日历站数据源）。
+    失败不影响 GitHub 双写。返回 bool。"""
+    cfg = load_json(os.path.join(BASE_DIR, 'config.json'), {})
+    url = cfg.get('limits_web_url')
+    token = cfg.get('worker_push_token')
+    if not url or not token:
+        print('push_worker: config 缺 limits_web_url/worker_push_token，跳过')
+        return False
+    try:
+        req = urllib.request.Request(
+            url.rstrip('/') + '/api/push',
+            data=json.dumps(doc, ensure_ascii=False).encode('utf-8'),
+            method='POST',
+            headers={'Authorization': 'Bearer ' + token,
+                     'Content-Type': 'application/json',
+                     'User-Agent': 'rbank-limits-push'})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            ok = resp.status == 200
+            print('push_worker:', 'ok' if ok else f'HTTP {resp.status}')
+            return ok
+    except Exception as e:
+        print(f'push_worker: {type(e).__name__}: {e}')
+        return False
+
+
 def push_limits(reason='manual', dry_run=False, local_only=False):
     """推送 limits.json。内容未变化时跳过。返回 'pushed'/'skipped'/'local'/None。"""
     doc = build_limits_doc()
@@ -126,6 +174,10 @@ def push_limits(reason='manual', dry_run=False, local_only=False):
         for c in doc['cards']:
             print(f'  {c["bank"]} ****{c["last4"]}  可用={c["available_limit"]}  总额={c["total_limit"]}  ({c["source"]})')
         return None
+
+    # 云端 Worker（主数据源，日历站即时读取；全量卡供表单渲染）
+    push_worker({'updated_at': doc['updated_at'], 'source': doc['source'],
+                 'cards': doc['all_cards']})
 
     if local_only:
         os.makedirs(PLANNER_LOCAL, exist_ok=True)
