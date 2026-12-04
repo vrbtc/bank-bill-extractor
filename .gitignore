@@ -136,3 +136,5 @@ fix-task.ps1
 auto-sync.ps1
 sms_ingest_runner.ps1
 sms_ingest_console.log
+limits_web_runner.ps1
+limits_web_console.log
