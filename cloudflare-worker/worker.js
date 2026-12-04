@@ -39,6 +39,10 @@ const PAGE_TPL = `<!DOCTYPE html>
   input[type=number] { flex:1; background:#0b1220; border:1px solid var(--border);
           border-radius:8px; color:var(--txt); padding:10px 12px; font-size:16px; }
   input:focus { outline:none; border-color:var(--green); }
+  /* 取消上下调节按钮（用户不需要滑动/点按改数） */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  input[type=number] { -moz-appearance:textfield; appearance:textfield; }
   .src { font-size:10px; padding:2px 6px; border-radius:6px; white-space:nowrap; }
   .src.sms { background:#14532d; color:#86efac; }
   .src.manual { background:#334155; color:var(--muted); }
@@ -71,29 +75,47 @@ function page(body) {
   return PAGE_TPL.replace('__BODY__', body);
 }
 
+function fmtStamp(s) {
+  // ISO → 26-11-28 13:14
+  const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  return m ? m[1].slice(2) + '-' + m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5] : '';
+}
+
 function renderForm(doc, msg, warn) {
   const cards = (doc && doc.cards) || [];
   let totalAvail = 0, totalLimit = 0;
   const rows = cards.map((c, i) => {
     const share = c.share_with || false;
     const src = c.source || '';
+    const hasVal = c.available_limit != null;
     const cls = share ? 'shared' : (src === 'sms' ? 'sms' : 'manual');
-    const label = share ? '附卡·共享' : (src === 'sms' ? '短信实时' : (src === 'manual' ? '手动' : '无数据'));
-    const val = (c.available_limit == null ? '' : c.available_limit);
-    if (!share && c.available_limit != null) totalAvail += Number(c.available_limit);
+    const ts = fmtStamp(c.event_ts);
+    // 渠道+时间前置：短信更新 26-11-28 13:14 / 手动更新 …
+    let label;
+    if (share) {
+      label = '附卡·共享额度';
+    } else if (src === 'sms') {
+      label = '短信更新' + (ts ? ' ' + ts : '');
+    } else if (src === 'manual' || src === 'shared') {
+      label = '手动更新' + (ts ? ' ' + ts : '');
+    } else {
+      label = '待登记';
+    }
+    const val = hasVal ? c.available_limit : '';
+    if (!share && hasVal) totalAvail += Number(c.available_limit);
     if (!share && c.total_limit) totalLimit += Number(c.total_limit);
-    const ts = c.event_ts ? String(c.event_ts).slice(0, 16).replace('T', ' ') : '';
     return `
   <div class="card">
     <div class="head">
       <div><span class="name">${esc(c.bank)}</span>
            <span class="tail">****${esc(c.last4)}</span></div>
-      <span class="src ${cls}">${label}</span>
+      <span class="src ${cls}">${esc(label)}</span>
     </div>
-    <div class="total">总额度 ${c.total_limit || '—'}${ts ? ' · 更新 ' + esc(ts) : ''}</div>
+    <div class="total">可用额度：${hasVal ? '¥' + Number(c.available_limit).toLocaleString('zh-CN') : '—'}
+      <span style="margin-left:10px">总额度：${c.total_limit ? '¥' + Number(c.total_limit).toLocaleString('zh-CN') : '—'}</span></div>
     <div class="row">
       <input type="number" step="0.01" inputmode="decimal" name="avail_${i}"
-             value="${val}" placeholder="可用额度"${share ? ' disabled' : ''}>
+             value="" placeholder="${share ? '与主卡共享' : (hasVal ? '留空保持 ' + Number(c.available_limit).toLocaleString('zh-CN') : '填写可用额度')}"${share ? ' disabled' : ''}>
     </div>
     <input type="hidden" name="key_${i}" value="${esc(c.key || '')}">
   </div>`;
@@ -102,7 +124,7 @@ function renderForm(doc, msg, warn) {
   const usage = totalLimit ? (100 - totalAvail / totalLimit * 100) : 0;
   return page(`
   <h1>💳 可用额度快速更新</h1>
-  <div class="sub">填写后点提交 → 云端即时生效，日历站自动刷新</div>
+  <div class="sub">默认全部留空 = 不做任何修改。只填你要改的卡，提交后即时生效。</div>
   ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
   ${warn ? `<div class="msg warn">${esc(warn)}</div>` : ''}
   <div class="totalbar">
@@ -113,7 +135,7 @@ function renderForm(doc, msg, warn) {
     ${rows}
     <button type="submit">✅ 提交并同步日历</button>
   </form>
-  <div class="sub" style="margin-top:12px">空白 = 不修改该卡。附卡与主卡共享额度，无需填写。</div>`);
+  <div class="sub" style="margin-top:12px">填过的卡显示新数据和新时间；没填的卡保持原数据原时间不变。附卡与主卡共享额度，无需填写。</div>`);
 }
 
 function renderPin(err) {

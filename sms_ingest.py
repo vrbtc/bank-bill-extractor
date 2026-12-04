@@ -32,7 +32,7 @@ from sms_rules import (
     parse_sms, apply_to_card_state, identify_bank,
     is_otp_like, extract_otp_code,
     CATEGORY_BILL, CATEGORY_REPAYMENT, CATEGORY_LIMIT, CATEGORY_OTP,
-    CATEGORY_LOAN, CATEGORY_IGNORED, CATEGORY_REVIEW,
+    CATEGORY_LOAN, CATEGORY_IGNORED, CATEGORY_REVIEW, CATEGORY_ALERT,
 )
 from config import _load_config_file
 
@@ -220,6 +220,65 @@ def push_otp(parsed, email_from):
     return push_otp_content(parsed.bank, parsed.last4, None, parsed.otp_code, email_from)
 
 
+def push_alert_all_channels(title, raw_text):
+    """高危事件（转账失败/余额不足）全渠道推送：WxPusher + 飞书。
+    2026-12-04 用户要求：转账失败必须全渠道提醒。"""
+    content = f'🚨 {title}\n\n{(raw_text or "")[:200]}'
+    cfg = _load_config_file()
+    ok = False
+    token = cfg.get('wxpusher_app_token')
+    uids = cfg.get('wxpusher_uids') or []
+    if token and uids:
+        ok |= _post_json('https://wxpusher.zjiecode.com/api/send/message', {
+            'appToken': token, 'content': content,
+            'summary': title[:20], 'contentType': 1, 'uids': uids,
+        })
+    hook = cfg.get('feishu_webhook_url')
+    if hook:
+        ok |= _post_json(hook, {'msg_type': 'text', 'content': {'text': content}})
+    if not ok:
+        print('WARN: 转账失败全渠道推送失败（WxPusher/飞书均未成功）')
+    return ok
+
+
+def handle_transfer_fail_alert(parsed, raw_text, event_id):
+    """转账失败/余额不足高危事件处理（2026-12-04 用户要求）：
+    1) 滴答清单立即建任务（按 event_id 去重，防止重放重复建任务）
+    2) WxPusher + 飞书全渠道推送
+    返回 (推送成功?, 滴答任务ID)。"""
+    bank = parsed.bank or '未知银行'
+    tail = f'（尾号{parsed.last4}）' if parsed.last4 else ''
+    amount = parsed.fields.get('amount')
+    amt = f' {amount:g} 元' if amount is not None else ''
+    title = f'{bank}{tail} 转账失败{amt}，需人工处理'
+
+    # 1) 滴答清单建任务（去重：同 event_id 只建一次）
+    task_id = None
+    state = load_json(SMS_STATE_PATH, {})
+    alert_tasks = state.setdefault('alert_tasks', {})
+    if event_id not in alert_tasks:
+        try:
+            from ticktick_api import TickTickAPI
+            api = TickTickAPI()
+            project_id = api.find_or_create_project('信用卡还款')
+            today = now_bj().strftime('%Y-%m-%d')
+            task = api.create_task(project_id, title, due_date=today,
+                                   content=(raw_text or '')[:500],
+                                   priority=5, due_hour=18)
+            task_id = (task or {}).get('id')
+            print(f'ALERT: 已创建滴答任务 {task_id}: {title}')
+        except Exception as e:
+            print(f'WARN: 滴答清单建任务失败: {type(e).__name__}: {e}')
+        alert_tasks[event_id] = {'title': title, 'task_id': task_id, 'ts': now_iso()}
+        save_json(SMS_STATE_PATH, state)
+    else:
+        task_id = alert_tasks[event_id].get('task_id')
+
+    # 2) 全渠道推送
+    pushed = push_alert_all_channels(title, raw_text)
+    return pushed, task_id
+
+
 def push_review_alert(events, dedup_key):
     """复核队列 → 飞书群卡片。feishu_notify.send_extraction_alerts 无去重，
     这里按日 + dedup_key 自带去重（文档第 6 节要求）。"""
@@ -338,6 +397,13 @@ def process_email(msg, registry, card_state_doc):
         # ev 不含码本体
         return ev
 
+    # 高危事件（转账失败/余额不足，2026-12-04 用户要求）：
+    # 滴答清单建任务 + 全渠道推送；不更新卡状态，处理完即返回
+    if parsed.category == CATEGORY_ALERT:
+        ev['alert_pushed'], ev['alert_task_id'] = handle_transfer_fail_alert(
+            parsed, text, ev['event_id'])
+        return ev
+
     # 广谱验证码（2026-11-25 用户规则）：非 OTP 分类但疑似验证码 → 双渠道加推。
     # 不 return：扣款/贷款类仍继续走状态机更新（推送与状态更新互不影响）。
     if parsed.category != CATEGORY_OTP and is_otp_like(text):
@@ -355,9 +421,14 @@ def process_email(msg, registry, card_state_doc):
                 key = f"loan|{parsed.bank}|{parsed.fields.get('loan_note', '')}"
                 state_entry = card_state_doc.setdefault('loans', {}).setdefault(key, {})
             else:
-                key = f"{parsed.bank}|{parsed.last4 or ''}"
+                # 无尾号短信挂到登记卡（如"您的信用卡"类模板），避免空尾号键；
+                # 尾号匹配不到登记卡时才用短信原尾号
+                last4 = (parsed.last4 or (card.get('last4') if card else '') or '')
+                key = f"{parsed.bank}|{last4}"
                 state_entry = card_state_doc.setdefault('cards', {}).setdefault(key, {})
                 state_entry.setdefault('registered', is_registered)
+                if card and not parsed.last4 and card.get('last4'):
+                    ev['last4_from_registry'] = card.get('last4')
             changed, why = apply_to_card_state(state_entry, parsed, ts, event_id)
             ev['state_key'] = key
             ev['state_changed'] = changed

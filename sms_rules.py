@@ -24,6 +24,8 @@ CATEGORY_OTP = 'otp'              # 验证码（只推私聊，不落盘原文�
 CATEGORY_LOAN = 'loan'            # 房贷/车贷/贷款/分期扣款（独立 loan_state）
 CATEGORY_IGNORED = 'ignored'      # 非银行短信：营销/快递/个人，只计数
 CATEGORY_REVIEW = 'review'        # 银行相关但规则未命中 → 复核队列 + 告警
+CATEGORY_ALERT = 'alert'          # 2026-12-04 用户要求：转账失败/余额不足等高危事件
+                                  # → 滴答清单加任务 + 全渠道推送（sms_ingest 处理）
 
 # ===== 银行识别 =====
 # 短信正文银行名关键词（含简称；与 this_month_bills.BANK_MAP 保持同口径）
@@ -90,7 +92,7 @@ KW_OTP = re.compile(
     r'验证码|动态码|校验码|安全码|确认码|口令|dynamic\s*code|verification\s*code|'
     r'security\s*code|passcode|OTP', re.IGNORECASE)
 KW_LIMIT = re.compile(r'可用额度|剩余可用|可用余额|额度已调整|额度调整')
-KW_BILL = re.compile(r'本期应还|本期账单应还|应还金额|最低还款|到期还款日|账单金额')
+KW_BILL = re.compile(r'本期应还|本期账单应还|应还金额|应还款额|应还|最低还款|到期还款日|最后还款日|账单金额')
 KW_REPAYMENT = re.compile(
     r'还款成功|还款到账|还款入账|扣款成功|已扣款|自动扣款|提前还款成功')
 # 2026-11-27 修复：去掉宽泛的"已还款"——分期营销短信的免责语
@@ -101,6 +103,14 @@ KW_OVERDUE = re.compile(r'逾期|宽限期已过|催收')
 KW_MARKETING = re.compile(
     r'退订回|回T退订|退订请|优惠|积分兑换|抽奖|立减|满减|扫码领|分期好礼|'
     r'点击链接|戳此|限时|优惠券|返现', re.IGNORECASE)
+# 2026-12-04 用户确认：转账失败/余额不足是高危事件（如交行预约转账"还邮政"
+# 失败导致邮储账单无人还），必须 alert
+KW_TRANSFER_FAIL = re.compile(r'转账失败|余额不足')
+# 2026-12-04 用户确认：云闪付自动还款失败类可忽略（银行会重试，用户自行处理）
+KW_AUTO_REPAY_FAIL = re.compile(r'自动还款失败|还款任务执行失败')
+# 2026-12-04 降噪：复核队列反复出现的非账单类银行短信
+# （e代驾服务通知 / 基金净值周报 / 工行账单分期营销 / 预约转账成功通知）
+KW_NOISE = re.compile(r'e代驾|净值|账单分期|预约转账')
 
 
 def _parse_amount(text, start=0):
@@ -178,6 +188,10 @@ def parse_sms(body):
     解析顺序（互斥分类，先特殊后一般）：
     1. 验证码 —— 最高优先，避免账单里偶然含"验证码"字样误分类
     2. 营销/退订 → ignored
+    2.5 对公/登记户名账户 → ignored
+    2.6 云闪付自动还款失败 → ignored（2026-12-04 用户确认）
+    2.7 转账失败/余额不足 → alert（滴答建任务 + 全渠道推送）
+    2.8 噪音（e代驾/基金净值/账单分期营销/预约转账通知）→ ignored
     3. 房贷/车贷/贷款扣款 → loan
     4. 还款成功 → repayment
     5. 可用额度 → limit
@@ -218,6 +232,28 @@ def parse_sms(body):
     if KW_CORPORATE.search(body) or any(h in body for h in CORPORATE_HOLDERS):
         return ParsedSms(category=CATEGORY_IGNORED, bank=bank, last4=last4,
                          fields={'account_type': '对公储蓄卡'},
+                         confidence='medium')
+
+    # 2.6 云闪付自动还款失败 → 忽略（2026-12-04 用户确认：可忽略）
+    if KW_AUTO_REPAY_FAIL.search(body):
+        return ParsedSms(category=CATEGORY_IGNORED, bank=bank, last4=last4,
+                         confidence='medium')
+
+    # 2.7 转账失败/余额不足 → 高危 alert（2026-12-04 用户要求：
+    # 滴答清单加任务 + 全渠道推送；须在 2.8 噪音分支之前，
+    # 因为预约转账失败短信同时含"预约转账"与"转账失败"）
+    if KW_TRANSFER_FAIL.search(body):
+        amount = _parse_amount(body)
+        return ParsedSms(category=CATEGORY_ALERT, bank=bank, last4=last4,
+                         fields=({'amount': amount} if amount is not None else {}),
+                         confidence='high')
+
+    # 2.8 复核队列降噪（2026-12-04 用户确认）：e代驾 / 基金净值周报 /
+    # 账单分期营销 / 预约转账成功通知。防御性条件：若同时含账单/还款/额度/
+    # 逾期关键词则不降噪（避免吞掉"预约转账扣款成功"类还款确认）
+    if KW_NOISE.search(body) and not (KW_BILL.search(body) or KW_REPAYMENT.search(body)
+                                      or KW_LIMIT.search(body) or KW_OVERDUE.search(body)):
+        return ParsedSms(category=CATEGORY_IGNORED, bank=bank, last4=last4,
                          confidence='medium')
 
     # 3. 房贷/车贷/贷款/分期扣款（无卡号，进独立 loan_state）
@@ -283,7 +319,7 @@ def parse_sms(body):
     if KW_BILL.search(body):
         fields = {}
         ok = False
-        m = re.search(r'(?:本期应还|应还金额|本期账单应还|账单金额|剩余还款金额|剩余应还)[:：]?\s*'
+        m = re.search(r'(?:本期应还|应还金额|应还款额|本期账单应还|账单金额|剩余还款金额|剩余应还|应还)[:：]?\s*'
                       r'[¥￥]?\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)', body)
         if m:
             fields['statement_balance'] = float(m.group(1).replace(',', ''))
@@ -292,7 +328,16 @@ def parse_sms(body):
         if m:
             fields['min_due'] = float(m.group(1).replace(',', ''))
             ok = True
-        due = _parse_date(body)
+        # 2026-12-04 修复：到期还款日优先取——工行短信账单正文里账单期
+        # 起始日（如"11月1日—11月30日"）排在前面，通用日期正则会误取
+        # 账单期首日当还款日；先锚定"到期还款日"后面的日期，失败再兜底
+        due = None
+        m = re.search(r'(?:到期还款日|最后还款日)(?:为|是)?\s*'
+                      r'(\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?|\d{1,2}月\d{1,2}日)', body)
+        if m:
+            due = _parse_date(m.group(1))
+        if not due:
+            due = _parse_date(body)
         if due:
             fields['due_date'] = due
             ok = True
@@ -329,7 +374,8 @@ def apply_to_card_state(state, parsed, event_ts, event_id):
     - 乱序守卫：event_ts 早于现有 event_ts 直接丢弃
     """
     import datetime
-    if parsed.category in (CATEGORY_OTP, CATEGORY_IGNORED, CATEGORY_REVIEW):
+    if parsed.category in (CATEGORY_OTP, CATEGORY_IGNORED, CATEGORY_REVIEW,
+                           CATEGORY_ALERT):
         return False, 'no-state-category'
 
     # 乱序守卫

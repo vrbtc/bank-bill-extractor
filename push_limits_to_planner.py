@@ -63,10 +63,12 @@ def build_limits_doc():
         except Exception as e:
             print(f'WARN: cards.yaml 解析失败: {e}')
 
-    # 全量卡（Worker 表单用，按登记顺序）
+    # 全量卡（Worker 表单用，按登记顺序；排除对公/借记卡）
     state_cards = state.get('cards') or {}
     all_cards = []
     for c in ycards:
+        if c.get('type') and c.get('type') != 'credit':
+            continue  # debit_corporate 等非信用卡不进额度表单
         key = f"{c.get('bank', '')}|{str(c.get('last4') or '')}"
         st = state_cards.get(key, {})
         share = bool(c.get('share_with'))
