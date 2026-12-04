@@ -667,6 +667,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Ping
 .nav-link { position: absolute; top: 28px; right: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px; background: #1e293b; border: 1px solid #334155; color: #60a5fa; text-decoration: none; font-size: 13px; font-weight: 600; transition: all 0.2s; z-index: 10; }
 .nav-link:hover { border-color: #60a5fa; background: #334155; }
 .header h1 { font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+.header h1 .title-icon { -webkit-text-fill-color: initial; }
 .header .subtitle { color: #94a3b8; font-size: 14px; }
 .header .update-time { color: #64748b; font-size: 12px; margin-top: 4px; }
 .error-banner { background: #7f1d1d; border: 1px solid #dc2626; color: #fca5a5; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; }
@@ -731,7 +732,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Ping
 <div class="container">
   <a class="nav-link" href="https://vrbtc.github.io/credit-card-planner/" title="打开现金流日历">&#x1F4C5; 现金流日历 &rarr;</a>
   <div class="header">
-    <h1>&#x1F3E6; 银行账单仪表盘</h1>
+    <h1><span class="title-icon">&#x1F3E6;</span> 银行账单仪表盘</h1>
     <div class="subtitle">定时从邮箱提取（每日 11:00 / 17:00 北京时间），查看待还款账单</div>
     <div class="update-time" id="updateTime"></div>
   </div>
