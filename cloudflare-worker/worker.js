@@ -140,6 +140,9 @@ export default {
     const kv = env.LIMITS;
     const cookie = request.headers.get('Cookie') || '';
     const authed = cookie.includes('rbank_ok=1');
+    // PIN 与推送 token 用脚本绑定（部署即生效，避开 KV 边缘缓存延迟）
+    const expectedPin = String(env.PIN || '').trim();
+    const expectedPushToken = String(env.PUSH_TOKEN || '').trim();
 
     try {
       if (url.pathname === '/health') {
@@ -155,8 +158,7 @@ export default {
       // 机器推送：Bearer token
       if (url.pathname === '/api/push') {
         const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-        const expected = await kv.get('config:push_token');
-        if (!expected || token !== expected) {
+        if (!expectedPushToken || token !== expectedPushToken) {
           return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: jsonHeaders });
         }
         const body = await request.json();
@@ -171,8 +173,7 @@ export default {
       if (url.pathname === '/pin' && request.method === 'POST') {
         const form = await request.formData();
         const pin = (form.get('pin') || '').trim();
-        const expected = await kv.get('config:pin');
-        if (expected && pin === expected) {
+        if (expectedPin && pin === expectedPin) {
           return new Response(null, {
             status: 303,
             headers: { 'Set-Cookie': 'rbank_ok=1; HttpOnly; Secure; Max-Age=7776000; Path=/', 'Location': '/' },
