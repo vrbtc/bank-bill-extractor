@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-05 02:20:14",
-  "created_count": 0,
+  "last_sync": "2026-12-05 10:00:13",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "浦发银行",
+      "task_id": "6b13e0ade4b00d6a7b92e6bb",
+      "title": "💳 浦发 28351.84 元"
+    }
+  ],
   "last_seen_titles": {
     "💳 招行分期卡 2787.26 元": {
       "bank_name": "招商银行",
@@ -177,6 +183,22 @@
           "amount": 12687.29,
           "due_date": "2026-12-19",
           "days_until": 14
+        }
+      ]
+    },
+    "💳 浦发 28351.84 元": {
+      "bank_name": "浦发银行",
+      "abbr": "浦发",
+      "label": "",
+      "sub_account": "",
+      "total_amount": 28351.84,
+      "due_date": "2026-12-22",
+      "details": [
+        {
+          "subject": "浦发银行-信用卡电子账单",
+          "amount": 28351.84,
+          "due_date": "2026-12-22",
+          "days_until": 17
         }
       ]
     }
