@@ -1,57 +1,9 @@
 {
-  "last_sync": "2026-12-06 12:55:05",
+  "last_sync": "2026-12-06 16:43:12",
   "created_count": 0,
   "skipped_count": 0,
   "created_tasks": [],
   "last_seen_titles": {
-    "💳 招行分期卡 2787.26 元": {
-      "bank_name": "招商银行",
-      "abbr": "招行",
-      "label": "",
-      "sub_account": "分期卡",
-      "total_amount": 2787.26,
-      "due_date": "2026-12-06",
-      "details": [
-        {
-          "subject": "招商银行分期信用卡电子账单",
-          "amount": 2787.26,
-          "due_date": "2026-12-06",
-          "days_until": 0
-        }
-      ]
-    },
-    "💳 招行 25089.13 元": {
-      "bank_name": "招商银行",
-      "abbr": "招行",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 25089.13,
-      "due_date": "2026-12-06",
-      "details": [
-        {
-          "subject": "招商银行信用卡电子账单",
-          "amount": 25089.13,
-          "due_date": "2026-12-06",
-          "days_until": 0
-        }
-      ]
-    },
-    "💳 广发 45433.73 元": {
-      "bank_name": "广发银行",
-      "abbr": "广发",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 45433.73,
-      "due_date": "2026-12-06",
-      "details": [
-        {
-          "subject": "广发信用卡 2026年11月电子账单",
-          "amount": 45433.73,
-          "due_date": "2026-12-06",
-          "days_until": 0
-        }
-      ]
-    },
     "💳 平安 3900.66 元 (YY)": {
       "bank_name": "平安银行",
       "abbr": "平安",
@@ -64,7 +16,7 @@
           "subject": "平安信用卡电子账单",
           "amount": 3900.66,
           "due_date": "2026-12-07",
-          "days_until": 1
+          "days_until": 0
         }
       ]
     },
@@ -80,7 +32,7 @@
           "subject": "中国建设银行信用卡电子账单",
           "amount": 239.0,
           "due_date": "2026-12-07",
-          "days_until": 1
+          "days_until": 0
         }
       ]
     },
@@ -96,7 +48,7 @@
           "subject": "中国建设银行信用卡电子账单",
           "amount": 27802.8,
           "due_date": "2026-12-15",
-          "days_until": 9
+          "days_until": 8
         }
       ]
     },
@@ -112,7 +64,7 @@
           "subject": "交通银行白金信用卡2026年11月电子账单",
           "amount": 25202.13,
           "due_date": "2026-12-15",
-          "days_until": 9
+          "days_until": 8
         }
       ]
     },
@@ -128,7 +80,7 @@
           "subject": "长安银行信用卡电子账单",
           "amount": 35.33,
           "due_date": "2026-12-15",
-          "days_until": 9
+          "days_until": 8
         }
       ]
     },
@@ -144,7 +96,7 @@
           "subject": "民生信用卡2026年11月电子对账单",
           "amount": 28163.56,
           "due_date": "2026-12-17",
-          "days_until": 11
+          "days_until": 10
         }
       ]
     },
@@ -160,7 +112,7 @@
           "subject": "中国工商银行客户对账单(ICBC Peony Card Bank Statement)",
           "amount": 12687.29,
           "due_date": "2026-12-19",
-          "days_until": 13
+          "days_until": 12
         }
       ]
     },
@@ -176,7 +128,7 @@
           "subject": "浦发银行-信用卡电子账单",
           "amount": 28351.84,
           "due_date": "2026-12-22",
-          "days_until": 16
+          "days_until": 15
         }
       ]
     }
