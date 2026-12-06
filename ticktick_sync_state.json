@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-12-06 01:33:08",
+  "last_sync": "2026-12-06 09:43:19",
   "created_count": 0,
   "skipped_count": 0,
   "created_tasks": [],
@@ -47,22 +47,6 @@
         {
           "subject": "广发信用卡 2026年11月电子账单",
           "amount": 45433.73,
-          "due_date": "2026-12-06",
-          "days_until": 0
-        }
-      ]
-    },
-    "💳 邮储 2270.47 元": {
-      "bank_name": "邮储银行",
-      "abbr": "邮储",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 2270.47,
-      "due_date": "2026-12-06",
-      "details": [
-        {
-          "subject": "邮储银行信用卡电子账单",
-          "amount": 2270.47,
           "due_date": "2026-12-06",
           "days_until": 0
         }
