@@ -1,41 +1,15 @@
 {
-  "last_sync": "2026-12-07 01:47:48",
-  "created_count": 0,
+  "last_sync": "2026-12-07 10:49:34",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "邮储银行",
+      "task_id": "6b168f3ee4b0511b11ea1563",
+      "title": "💳 邮储 35255.38 元"
+    }
+  ],
   "last_seen_titles": {
-    "💳 平安 3900.66 元 (YY)": {
-      "bank_name": "平安银行",
-      "abbr": "平安",
-      "label": "YY",
-      "sub_account": "",
-      "total_amount": 3900.66,
-      "due_date": "2026-12-07",
-      "details": [
-        {
-          "subject": "平安信用卡电子账单",
-          "amount": 3900.66,
-          "due_date": "2026-12-07",
-          "days_until": 0
-        }
-      ]
-    },
-    "💳 建行 239.00 元 (YY)": {
-      "bank_name": "建设银行",
-      "abbr": "建行",
-      "label": "YY",
-      "sub_account": "",
-      "total_amount": 239.0,
-      "due_date": "2026-12-07",
-      "details": [
-        {
-          "subject": "中国建设银行信用卡电子账单",
-          "amount": 239.0,
-          "due_date": "2026-12-07",
-          "days_until": 0
-        }
-      ]
-    },
     "💳 建行 27802.80 元": {
       "bank_name": "建设银行",
       "abbr": "建行",
@@ -63,22 +37,6 @@
         {
           "subject": "交通银行白金信用卡2026年11月电子账单",
           "amount": 25202.13,
-          "due_date": "2026-12-15",
-          "days_until": 8
-        }
-      ]
-    },
-    "💳 长安 35.33 元 (YY)": {
-      "bank_name": "长安银行",
-      "abbr": "长安",
-      "label": "YY",
-      "sub_account": "",
-      "total_amount": 35.33,
-      "due_date": "2026-12-15",
-      "details": [
-        {
-          "subject": "长安银行信用卡电子账单",
-          "amount": 35.33,
           "due_date": "2026-12-15",
           "days_until": 8
         }
@@ -129,6 +87,22 @@
           "amount": 28351.84,
           "due_date": "2026-12-22",
           "days_until": 15
+        }
+      ]
+    },
+    "💳 邮储 35255.38 元": {
+      "bank_name": "邮储银行",
+      "abbr": "邮储",
+      "label": "",
+      "sub_account": "",
+      "total_amount": 35255.38,
+      "due_date": "2026-12-26",
+      "details": [
+        {
+          "subject": "邮储银行信用卡电子账单",
+          "amount": 35255.38,
+          "due_date": "2026-12-26",
+          "days_until": 19
         }
       ]
     }

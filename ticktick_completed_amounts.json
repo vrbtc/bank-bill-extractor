@@ -611,7 +611,34 @@
       "due_date": "2026-12-06",
       "title": "💳 招行 25089.13 元",
       "completed_at": "2026-12-06 16:43:10"
+    },
+    {
+      "bank": "平安",
+      "label": "YY",
+      "sub_account": "",
+      "amount": 3900.66,
+      "due_date": "2026-12-07",
+      "title": "💳 平安 3900.66 元 (YY)",
+      "completed_at": "2026-12-07 10:49:33"
+    },
+    {
+      "bank": "长安",
+      "label": "YY",
+      "sub_account": "",
+      "amount": 35.33,
+      "due_date": "2026-12-15",
+      "title": "💳 长安 35.33 元 (YY)",
+      "completed_at": "2026-12-07 10:49:33"
+    },
+    {
+      "bank": "建行",
+      "label": "YY",
+      "sub_account": "",
+      "amount": 239.0,
+      "due_date": "2026-12-07",
+      "title": "💳 建行 239.00 元 (YY)",
+      "completed_at": "2026-12-07 10:49:33"
     }
   ],
-  "last_updated": "2026-12-06 16:43:10"
+  "last_updated": "2026-12-07 10:49:33"
 }
