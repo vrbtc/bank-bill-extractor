@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-11 02:08:58",
-  "created_count": 0,
+  "last_sync": "2026-12-11 07:02:32",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "兴业银行",
+      "task_id": "6b1ba008e4b099adc4f9cb95",
+      "title": "💳 兴业 20419.02 元"
+    }
+  ],
   "last_seen_titles": {
     "💳 建行 27802.80 元": {
       "bank_name": "建设银行",
@@ -97,6 +103,22 @@
           "amount": 35255.38,
           "due_date": "2026-12-26",
           "days_until": 15
+        }
+      ]
+    },
+    "💳 兴业 20419.02 元": {
+      "bank_name": "兴业银行",
+      "abbr": "兴业",
+      "label": "",
+      "sub_account": "",
+      "total_amount": 20419.02,
+      "due_date": "2026-12-30",
+      "details": [
+        {
+          "subject": "兴业银行信用卡2026年12月电子账单",
+          "amount": 20419.02,
+          "due_date": "2026-12-30",
+          "days_until": 19
         }
       ]
     }
