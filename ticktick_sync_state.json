@@ -1,14 +1,8 @@
 {
-  "last_sync": "2026-12-14 16:39:53",
-  "created_count": 1,
+  "last_sync": "2026-12-14 20:28:08",
+  "created_count": 0,
   "skipped_count": 0,
-  "created_tasks": [
-    {
-      "bank": "平安银行",
-      "task_id": "6b201bd9e4b0d0b7c2f50f0a",
-      "title": "💳 平安 8022.36 元"
-    }
-  ],
+  "created_tasks": [],
   "last_seen_titles": {
     "💳 建行 27802.80 元": {
       "bank_name": "建设银行",
