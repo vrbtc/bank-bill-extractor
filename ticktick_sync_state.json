@@ -1,25 +1,9 @@
 {
-  "last_sync": "2026-12-15 14:56:42",
+  "last_sync": "2026-12-15 21:01:32",
   "created_count": 0,
   "skipped_count": 0,
   "created_tasks": [],
   "last_seen_titles": {
-    "💳 交行 25202.13 元": {
-      "bank_name": "交通银行",
-      "abbr": "交行",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 25202.13,
-      "due_date": "2026-12-15",
-      "details": [
-        {
-          "subject": "交通银行白金信用卡2026年11月电子账单",
-          "amount": 25202.13,
-          "due_date": "2026-12-15",
-          "days_until": 0
-        }
-      ]
-    },
     "💳 民生 28163.56 元": {
       "bank_name": "民生银行",
       "abbr": "民生",
@@ -32,7 +16,7 @@
           "subject": "民生信用卡2026年11月电子对账单",
           "amount": 28163.56,
           "due_date": "2026-12-17",
-          "days_until": 2
+          "days_until": 1
         }
       ]
     },
@@ -48,7 +32,7 @@
           "subject": "中国工商银行客户对账单(ICBC Peony Card Bank Statement)",
           "amount": 12687.29,
           "due_date": "2026-12-19",
-          "days_until": 4
+          "days_until": 3
         }
       ]
     },
@@ -64,7 +48,7 @@
           "subject": "浦发银行-信用卡电子账单",
           "amount": 28351.84,
           "due_date": "2026-12-22",
-          "days_until": 7
+          "days_until": 6
         }
       ]
     },
@@ -80,7 +64,7 @@
           "subject": "邮储银行信用卡电子账单",
           "amount": 35255.38,
           "due_date": "2026-12-26",
-          "days_until": 11
+          "days_until": 10
         }
       ]
     },
@@ -96,7 +80,7 @@
           "subject": "兴业银行信用卡2026年12月电子账单",
           "amount": 20419.02,
           "due_date": "2026-12-30",
-          "days_until": 15
+          "days_until": 14
         }
       ]
     },
@@ -112,7 +96,7 @@
           "subject": "光大信用卡电子账单",
           "amount": 41595.5,
           "due_date": "2026-12-31",
-          "days_until": 16
+          "days_until": 15
         }
       ]
     },
@@ -128,7 +112,7 @@
           "subject": "兴业银行信用卡2026年12月电子账单",
           "amount": 3956.3,
           "due_date": "2026-12-31",
-          "days_until": 16
+          "days_until": 15
         }
       ]
     },
@@ -144,7 +128,7 @@
           "subject": "平安信用卡电子账单",
           "amount": 8022.36,
           "due_date": "2027-01-01",
-          "days_until": 17
+          "days_until": 16
         }
       ]
     }
