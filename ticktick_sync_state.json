@@ -1,31 +1,9 @@
 {
-  "last_sync": "2026-12-15 11:17:13",
-  "created_count": 1,
+  "last_sync": "2026-12-15 14:56:42",
+  "created_count": 0,
   "skipped_count": 0,
-  "created_tasks": [
-    {
-      "bank": "光大银行",
-      "task_id": "6b2121b8e4b0e8496b9cd536",
-      "title": "💳 光大 41595.50 元"
-    }
-  ],
+  "created_tasks": [],
   "last_seen_titles": {
-    "💳 建行 27802.80 元": {
-      "bank_name": "建设银行",
-      "abbr": "建行",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 27802.8,
-      "due_date": "2026-12-15",
-      "details": [
-        {
-          "subject": "中国建设银行信用卡电子账单",
-          "amount": 27802.8,
-          "due_date": "2026-12-15",
-          "days_until": 0
-        }
-      ]
-    },
     "💳 交行 25202.13 元": {
       "bank_name": "交通银行",
       "abbr": "交行",
