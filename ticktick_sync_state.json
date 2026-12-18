@@ -1,25 +1,9 @@
 {
-  "last_sync": "2026-12-18 10:21:29",
+  "last_sync": "2026-12-18 14:31:21",
   "created_count": 0,
   "skipped_count": 0,
   "created_tasks": [],
   "last_seen_titles": {
-    "💳 民生 28163.56 元": {
-      "bank_name": "民生银行",
-      "abbr": "民生",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 28163.56,
-      "due_date": "2026-12-17",
-      "details": [
-        {
-          "subject": "民生信用卡2026年11月电子对账单",
-          "amount": 28163.56,
-          "due_date": "2026-12-17",
-          "days_until": -1
-        }
-      ]
-    },
     "💳 工行 12687.29 元": {
       "bank_name": "工商银行",
       "abbr": "工行",
