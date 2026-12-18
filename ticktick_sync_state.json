@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-17 23:26:57",
-  "created_count": 0,
+  "last_sync": "2026-12-18 07:35:29",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "广发银行",
+      "task_id": "6b24e241e4b053ffd8635f97",
+      "title": "💳 广发 26259.52 元"
+    }
+  ],
   "last_seen_titles": {
     "💳 民生 28163.56 元": {
       "bank_name": "民生银行",
@@ -145,6 +151,22 @@
           "amount": 2270.45,
           "due_date": "2027-01-05",
           "days_until": 18
+        }
+      ]
+    },
+    "💳 广发 26259.52 元": {
+      "bank_name": "广发银行",
+      "abbr": "广发",
+      "label": "",
+      "sub_account": "",
+      "total_amount": 26259.52,
+      "due_date": "2027-01-06",
+      "details": [
+        {
+          "subject": "广发信用卡 2026年12月电子账单",
+          "amount": 26259.52,
+          "due_date": "2027-01-06",
+          "days_until": 19
         }
       ]
     }
