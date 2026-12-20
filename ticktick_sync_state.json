@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-20 07:28:48",
-  "created_count": 0,
+  "last_sync": "2026-12-20 09:57:00",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "平安银行",
+      "task_id": "6b27a66ce4b053ffd889ccd4",
+      "title": "💳 平安 4009.29 元 (YY)"
+    }
+  ],
   "last_seen_titles": {
     "💳 浦发 28351.84 元": {
       "bank_name": "浦发银行",
@@ -145,6 +151,22 @@
           "amount": 26259.52,
           "due_date": "2027-01-06",
           "days_until": 17
+        }
+      ]
+    },
+    "💳 平安 4009.29 元 (YY)": {
+      "bank_name": "平安银行",
+      "abbr": "平安",
+      "label": "YY",
+      "sub_account": "",
+      "total_amount": 4009.29,
+      "due_date": "2027-01-07",
+      "details": [
+        {
+          "subject": "平安信用卡电子账单",
+          "amount": 4009.29,
+          "due_date": "2027-01-07",
+          "days_until": 18
         }
       ]
     },
