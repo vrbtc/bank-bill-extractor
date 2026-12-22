@@ -1,25 +1,9 @@
 {
-  "last_sync": "2026-12-22 11:00:58",
+  "last_sync": "2026-12-22 15:26:12",
   "created_count": 0,
   "skipped_count": 0,
   "created_tasks": [],
   "last_seen_titles": {
-    "💳 浦发 28351.84 元": {
-      "bank_name": "浦发银行",
-      "abbr": "浦发",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 28351.84,
-      "due_date": "2026-12-22",
-      "details": [
-        {
-          "subject": "浦发银行-信用卡电子账单",
-          "amount": 28351.84,
-          "due_date": "2026-12-22",
-          "days_until": 0
-        }
-      ]
-    },
     "💳 邮储 35255.38 元": {
       "bank_name": "邮储银行",
       "abbr": "邮储",
