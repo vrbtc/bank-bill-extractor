@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-22 02:00:54",
-  "created_count": 0,
+  "last_sync": "2026-12-22 08:17:03",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "交通银行",
+      "task_id": "6b2a31ffe4b072ee2f97cbb0",
+      "title": "💳 交行 24618.79 元"
+    }
+  ],
   "last_seen_titles": {
     "💳 浦发 28351.84 元": {
       "bank_name": "浦发银行",
@@ -177,6 +183,22 @@
           "amount": 4291.38,
           "due_date": "2027-01-07",
           "days_until": 16
+        }
+      ]
+    },
+    "💳 交行 24618.79 元": {
+      "bank_name": "交通银行",
+      "abbr": "交行",
+      "label": "",
+      "sub_account": "",
+      "total_amount": 24618.79,
+      "due_date": "2027-01-15",
+      "details": [
+        {
+          "subject": "交通银行白金信用卡2026年12月电子账单",
+          "amount": 24618.79,
+          "due_date": "2027-01-15",
+          "days_until": 24
         }
       ]
     }
