@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-12-24 15:16:16",
+  "last_sync": "2026-12-24 16:00:18",
   "created_count": 0,
   "skipped_count": 0,
   "created_tasks": [],
@@ -16,7 +16,7 @@
           "subject": "邮储银行信用卡电子账单",
           "amount": 35255.38,
           "due_date": "2026-12-26",
-          "days_until": 2
+          "days_until": 1
         }
       ]
     },
@@ -32,7 +32,7 @@
           "subject": "兴业银行信用卡2026年12月电子账单",
           "amount": 20419.02,
           "due_date": "2026-12-30",
-          "days_until": 6
+          "days_until": 5
         }
       ]
     },
@@ -48,7 +48,7 @@
           "subject": "光大信用卡电子账单",
           "amount": 41595.5,
           "due_date": "2026-12-31",
-          "days_until": 7
+          "days_until": 6
         }
       ]
     },
@@ -64,7 +64,7 @@
           "subject": "兴业银行信用卡2026年12月电子账单",
           "amount": 3956.3,
           "due_date": "2026-12-31",
-          "days_until": 7
+          "days_until": 6
         }
       ]
     },
@@ -80,7 +80,7 @@
           "subject": "平安信用卡电子账单",
           "amount": 8022.36,
           "due_date": "2027-01-01",
-          "days_until": 8
+          "days_until": 7
         }
       ]
     },
@@ -96,7 +96,7 @@
           "subject": "邮储银行信用卡电子账单",
           "amount": 2270.45,
           "due_date": "2027-01-05",
-          "days_until": 12
+          "days_until": 11
         }
       ]
     },
@@ -112,7 +112,7 @@
           "subject": "招商银行信用卡电子账单",
           "amount": 13075.0,
           "due_date": "2027-01-06",
-          "days_until": 13
+          "days_until": 12
         }
       ]
     },
@@ -128,7 +128,7 @@
           "subject": "广发信用卡 2026年12月电子账单",
           "amount": 26259.52,
           "due_date": "2027-01-06",
-          "days_until": 13
+          "days_until": 12
         }
       ]
     },
@@ -144,7 +144,7 @@
           "subject": "平安信用卡电子账单",
           "amount": 4009.29,
           "due_date": "2027-01-07",
-          "days_until": 14
+          "days_until": 13
         }
       ]
     },
@@ -160,7 +160,7 @@
           "subject": "中国建设银行信用卡电子账单",
           "amount": 4291.38,
           "due_date": "2027-01-07",
-          "days_until": 14
+          "days_until": 13
         }
       ]
     },
@@ -176,7 +176,7 @@
           "subject": "交通银行白金信用卡2026年12月电子账单",
           "amount": 24618.79,
           "due_date": "2027-01-15",
-          "days_until": 22
+          "days_until": 21
         }
       ]
     }
