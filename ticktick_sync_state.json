@@ -1,19 +1,8 @@
 {
-  "last_sync": "2026-12-26 09:58:34",
-  "created_count": 2,
+  "last_sync": "2026-12-26 10:50:37",
+  "created_count": 0,
   "skipped_count": 0,
-  "created_tasks": [
-    {
-      "bank": "招商银行",
-      "task_id": "6b2f8fc7e4b041b97198f37b",
-      "title": "💳 招行车贷 2833.33 元"
-    },
-    {
-      "bank": "招商银行",
-      "task_id": "6b2f8fc9e4b0eec04e7b49ba",
-      "title": "💳 招行分期卡 2787.26 元"
-    }
-  ],
+  "created_tasks": [],
   "last_seen_titles": {
     "💳 邮储 35255.38 元": {
       "bank_name": "邮储银行",
