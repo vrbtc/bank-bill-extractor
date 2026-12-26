@@ -472,10 +472,12 @@ class TickTickSync:
                 sub_account=sub_account
             )
 
-            # 跳过用户已手动完成的任务（防止重建）
-            if task["title"] in completed_titles:
-                skipped_completed.append({"bank": bank_name, "title": task["title"]})
-                continue
+            # 已完成感知已由 _filter_completed_amounts 在聚合阶段按
+            # 「银行缩写+邮箱label+子账户+金额+还款日」精确剔除（见 line 333）。
+            # 此处不可再用标题级 completed_titles 跳过：标题不含还款日，
+            # 会把「同金额不同期」的新账单误判为已完成（如招行车贷每月固定
+            # 2833.33、招行分期卡 2787.26，曾导致 2026-12-28 / 2027-01-06
+            # 两期账单漏建滴答任务）。
 
             if task["title"] in existing_map:
                 existing = existing_map[task["title"]]
