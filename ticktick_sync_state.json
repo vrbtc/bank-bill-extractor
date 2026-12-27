@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-26 23:28:28",
-  "created_count": 0,
+  "last_sync": "2026-12-27 08:00:50",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "建设银行",
+      "task_id": "6b30c5b1e4b0148cd09cd78c",
+      "title": "💳 建行 26354.93 元"
+    }
+  ],
   "last_seen_titles": {
     "💳 招行车贷 2833.33 元": {
       "bank_name": "招商银行",
@@ -177,6 +183,22 @@
           "amount": 4291.38,
           "due_date": "2027-01-07",
           "days_until": 11
+        }
+      ]
+    },
+    "💳 建行 26354.93 元": {
+      "bank_name": "建设银行",
+      "abbr": "建行",
+      "label": "",
+      "sub_account": "",
+      "total_amount": 26354.93,
+      "due_date": "2027-01-15",
+      "details": [
+        {
+          "subject": "中国建设银行信用卡电子账单",
+          "amount": 26354.93,
+          "due_date": "2027-01-15",
+          "days_until": 19
         }
       ]
     },
