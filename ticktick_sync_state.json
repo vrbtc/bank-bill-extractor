@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-27 23:34:47",
-  "created_count": 0,
+  "last_sync": "2026-12-28 09:06:48",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "民生银行",
+      "task_id": "6b3226a8e4b0148cd0b4697b",
+      "title": "💳 民生 28223.12 元"
+    }
+  ],
   "last_seen_titles": {
     "💳 兴业 20419.02 元": {
       "bank_name": "兴业银行",
@@ -193,6 +199,22 @@
           "amount": 24618.79,
           "due_date": "2027-01-15",
           "days_until": 18
+        }
+      ]
+    },
+    "💳 民生 28223.12 元": {
+      "bank_name": "民生银行",
+      "abbr": "民生",
+      "label": "",
+      "sub_account": "",
+      "total_amount": 28223.12,
+      "due_date": "2027-01-16",
+      "details": [
+        {
+          "subject": "民生信用卡2026年12月电子对账单",
+          "amount": 28223.12,
+          "due_date": "2027-01-16",
+          "days_until": 19
         }
       ]
     }
