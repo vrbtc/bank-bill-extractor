@@ -1,14 +1,8 @@
 {
-  "last_sync": "2026-12-28 09:06:48",
-  "created_count": 1,
+  "last_sync": "2026-12-28 12:50:41",
+  "created_count": 0,
   "skipped_count": 0,
-  "created_tasks": [
-    {
-      "bank": "民生银行",
-      "task_id": "6b3226a8e4b0148cd0b4697b",
-      "title": "💳 民生 28223.12 元"
-    }
-  ],
+  "created_tasks": [],
   "last_seen_titles": {
     "💳 兴业 20419.02 元": {
       "bank_name": "兴业银行",
