@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-30 11:36:01",
-  "created_count": 0,
+  "last_sync": "2026-12-30 15:40:49",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "兴业银行",
+      "task_id": "6b3525fde4b0f1fa7c97bd3d",
+      "title": "💳 兴业 20419.02 元"
+    }
+  ],
   "last_seen_titles": {
     "💳 兴业 20419.02 元": {
       "bank_name": "兴业银行",
