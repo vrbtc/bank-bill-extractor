@@ -1,14 +1,8 @@
 {
-  "last_sync": "2026-12-31 11:57:49",
-  "created_count": 1,
+  "last_sync": "2026-12-31 15:53:36",
+  "created_count": 0,
   "skipped_count": 0,
-  "created_tasks": [
-    {
-      "bank": "兴业银行",
-      "task_id": "6b36433ae4b0822ab5ff123f",
-      "title": "💳 兴业 3956.30 元 (YY)"
-    }
-  ],
+  "created_tasks": [],
   "last_seen_titles": {
     "💳 光大 41595.50 元": {
       "bank_name": "光大银行",
@@ -21,22 +15,6 @@
         {
           "subject": "光大信用卡电子账单",
           "amount": 41595.5,
-          "due_date": "2026-12-31",
-          "days_until": 0
-        }
-      ]
-    },
-    "💳 兴业 3956.30 元 (YY)": {
-      "bank_name": "兴业银行",
-      "abbr": "兴业",
-      "label": "YY",
-      "sub_account": "",
-      "total_amount": 3956.3,
-      "due_date": "2026-12-31",
-      "details": [
-        {
-          "subject": "兴业银行信用卡2026年12月电子账单",
-          "amount": 3956.3,
           "due_date": "2026-12-31",
           "days_until": 0
         }
