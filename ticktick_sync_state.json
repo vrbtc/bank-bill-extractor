@@ -1,8 +1,14 @@
 {
-  "last_sync": "2026-12-31 08:50:52",
-  "created_count": 0,
+  "last_sync": "2026-12-31 11:57:49",
+  "created_count": 1,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "兴业银行",
+      "task_id": "6b36433ae4b0822ab5ff123f",
+      "title": "💳 兴业 3956.30 元 (YY)"
+    }
+  ],
   "last_seen_titles": {
     "💳 光大 41595.50 元": {
       "bank_name": "光大银行",
