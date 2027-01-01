@@ -1,14 +1,8 @@
 {
-  "last_sync": "2027-01-01 16:14:41",
-  "created_count": 1,
+  "last_sync": "2027-01-01 16:59:44",
+  "created_count": 0,
   "skipped_count": 0,
-  "created_tasks": [
-    {
-      "bank": "工商银行",
-      "task_id": "6b37d0f1e4b06bf86d534f5c",
-      "title": "💳 工行 39585.37 元"
-    }
-  ],
+  "created_tasks": [],
   "last_seen_titles": {
     "💳 邮储 2270.45 元": {
       "bank_name": "邮储银行",
