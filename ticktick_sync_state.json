@@ -1,8 +1,19 @@
 {
-  "last_sync": "2027-01-01 01:17:08",
-  "created_count": 0,
+  "last_sync": "2027-01-01 09:05:42",
+  "created_count": 2,
   "skipped_count": 0,
-  "created_tasks": [],
+  "created_tasks": [
+    {
+      "bank": "光大银行",
+      "task_id": "6b376c63e4b03e224ec12dbc",
+      "title": "💳 光大 41595.50 元"
+    },
+    {
+      "bank": "平安银行",
+      "task_id": "6b376c63e4b01c9d7c396a58",
+      "title": "💳 平安 8022.36 元"
+    }
+  ],
   "last_seen_titles": {
     "💳 光大 41595.50 元": {
       "bank_name": "光大银行",
