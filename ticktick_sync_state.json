@@ -1,52 +1,9 @@
 {
-  "last_sync": "2027-01-01 09:05:42",
-  "created_count": 2,
+  "last_sync": "2027-01-01 12:13:29",
+  "created_count": 0,
   "skipped_count": 0,
-  "created_tasks": [
-    {
-      "bank": "光大银行",
-      "task_id": "6b376c63e4b03e224ec12dbc",
-      "title": "💳 光大 41595.50 元"
-    },
-    {
-      "bank": "平安银行",
-      "task_id": "6b376c63e4b01c9d7c396a58",
-      "title": "💳 平安 8022.36 元"
-    }
-  ],
+  "created_tasks": [],
   "last_seen_titles": {
-    "💳 光大 41595.50 元": {
-      "bank_name": "光大银行",
-      "abbr": "光大",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 41595.5,
-      "due_date": "2026-12-31",
-      "details": [
-        {
-          "subject": "光大信用卡电子账单",
-          "amount": 41595.5,
-          "due_date": "2026-12-31",
-          "days_until": -1
-        }
-      ]
-    },
-    "💳 平安 8022.36 元": {
-      "bank_name": "平安银行",
-      "abbr": "平安",
-      "label": "",
-      "sub_account": "",
-      "total_amount": 8022.36,
-      "due_date": "2027-01-01",
-      "details": [
-        {
-          "subject": "平安信用卡电子账单",
-          "amount": 8022.36,
-          "due_date": "2027-01-01",
-          "days_until": 0
-        }
-      ]
-    },
     "💳 邮储 2270.45 元": {
       "bank_name": "邮储银行",
       "abbr": "邮储",
